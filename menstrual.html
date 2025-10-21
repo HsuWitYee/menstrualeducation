@@ -1,0 +1,3181 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Menstrual Education For Young Girls</title>
+    <link rel="icon" type="image/x-icon" href="../image/female.png" />
+
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+
+    <style>
+      * {
+        font-family: "Cormorant Garamond", serif;
+        box-sizing: border-box;
+      }
+      body {
+        overflow-x: hidden;
+        background-color: #fbe7e7;
+      }
+
+      /* Navbar */
+      .navbar-custom {
+        background-color: #900603;
+        padding: 0.8rem 2rem;
+      }
+      .navbar-custom .navbar-brand img {
+        border-radius: 12px;
+      }
+      .navbar-custom .nav-link {
+        color: #fee3e3;
+        margin: 0 10px;
+        padding: 6px 18px;
+        border-radius: 25px;
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+      .navbar-custom .nav-link:hover {
+        color: #e1b2b3;
+        text-decoration: none;
+      }
+      .navbar-custom .nav-link.active {
+        color: #fee3e3;
+      }
+
+      /* Sidebar */
+      .sidebar-custom {
+        background-color: #fbe7e7;
+        padding: 25px;
+        height: 100vh;
+        overflow-y: auto;
+      }
+      .sidebar-custom .nav-link {
+        border-radius: 25px;
+        background-color: #e1b2b3;
+        color: #900d09;
+        margin: 8px 0;
+        text-align: center;
+        transition: color 0.3s ease, transform 0.2s ease;
+      }
+      .sidebar-custom .nav-link:hover {
+        color: #ba5353;
+        transform: scale(1.02);
+      }
+      .sidebar-custom .nav-link.active {
+        color: #ba5353;
+      }
+      .titleme {
+        color: #900d09;
+        font-size: 28px;
+      }
+      .nav-link {
+        font-size: 20px;
+      }
+      /* Content */
+      .content-custom {
+        background-color: #fde4e1;
+        padding: 50px 40px;
+        min-height: 85vh;
+        border-radius: 20px;
+      }
+      .tab-pane {
+        padding: 20px;
+        min-height: 350px;
+      }
+      .tab-pane input.search-input-custom {
+        width: 80%;
+        max-width: 500px;
+        padding: 14px 20px;
+        border-radius: 35px;
+        border: 1.5px solid #ba5353;
+        display: block;
+        margin: 0 auto 30px auto;
+        font-size: 16px;
+        outline: none;
+        transition: 0.3s ease;
+      }
+      .tab-pane input.search-input-custom:focus {
+        border-color: #900d09;
+        box-shadow: 0 0 15px #900d09;
+        transform: scale(1.02);
+      }
+      .nav-link {
+        padding: 30px;
+      }
+
+      /* Cards */
+      .card img {
+        width: 100%;
+        height: 220px;
+        border-radius: 20px;
+        object-fit: cover;
+        transition: all 0.6s ease;
+      }
+      .card:hover img {
+        height: 250px;
+        border-bottom-left-radius: 0;
+        border-bottom-right-radius: 0;
+      }
+      .card:hover {
+        background-color: #ba5353;
+        transform: scale(1.04) translateY(-8px);
+        padding: 0;
+      }
+      .card:hover .btn {
+        background-color: #fff;
+        margin: 20px;
+      }
+      .card {
+        border: 1px solid #ba5353;
+        padding: 30px;
+        border-radius: 20px;
+        background-color: #fff;
+        color: #ba5353;
+        transition: all 0.6s ease;
+      }
+      .btn {
+        border-radius: 30px;
+        box-shadow: 0px 0px 5px #ba5353;
+        color: #ba5353;
+        transition: all 0.6s ease;
+      }
+      p {
+        font-weight: 800;
+        font-size: large;
+        margin: 10px;
+      }
+      a {
+        text-decoration: none;
+        color: #ba5353;
+      }
+      .card:hover p {
+        color: #fff;
+      }
+
+      /* Responsive */
+      @media screen and (max-width: 768px) {
+        .sidebar {
+          display: none;
+        }
+        .content {
+          padding: 30px 15px;
+          border-radius: 0;
+        }
+        .modal .modal-body {
+          flex-direction: column;
+        }
+      }
+
+      .modal .modal-content {
+        border-radius: 25px;
+        background-color: #fde4e1;
+      }
+      .modal .modal-header {
+        background-color: #900d09;
+        color: #fff;
+      }
+      .modal .modal-body {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+      }
+      .modal .modal-body .modal-form {
+        flex: 1 1 300px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .modal .modal-body .modal-image {
+        flex: 1 1 300px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .modal .modal-body img {
+        max-width: 100%;
+        border-radius: 20px;
+      }
+      .modal .btn-dark-custom {
+        background-color: #900603;
+        color: #fff;
+        border: none;
+        border-radius: 25px;
+        padding: 10px 20px;
+        transition: 0.3s ease;
+        display: block;
+        margin: 15px auto 0 auto;
+      }
+      .modal .btn-dark-custom:hover {
+        background-color: #ba5353;
+        color: #fff;
+      }
+      .modal-custom .terms-link {
+        color: #900d09;
+        text-decoration: none;
+      }
+      .modal .terms-link:hover {
+        text-decoration: underline;
+      }
+      .modal p.center-text {
+        text-align: center;
+        margin-top: 10px;
+      }
+      .modal {
+        padding: 50px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-md navbar-custom sticky-top">
+      <a class="navbar-brand ms-3" href="#"
+        ><img src="../image/female.png" alt="brand" width="40px" height="40px"
+      /></a>
+      <button
+        class="navbar-toggler"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#navbarMenu"
+      >
+        <i class="bi bi-three-dots" style="color: #fee3e3"></i>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarMenu">
+        <ul class="navbar-nav me-auto ms-3">
+          <li class="nav-item"><a class="nav-link active" href="#">Home</a></li>
+        </ul>
+        <ul class="navbar-nav ms-auto me-3">
+          <li class="nav-item">
+            <a class="nav-link" href="#login_modal" data-bs-toggle="modal"
+              >Login</a
+            >
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#register_modal" data-bs-toggle="modal"
+              >Register</a
+            >
+          </li>
+        </ul>
+      </div>
+    </nav>
+    <!-- Register Modal -->
+    <div
+      class="modal modal-custom"
+      id="register_modal"
+      data-bs-backdrop="static"
+      data-bs-keyboard="false"
+    >
+      <div
+        class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg"
+      >
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title">Register</h2>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="container-fluid">
+              <div class="row">
+                <!-- Image -->
+                <div class="col-12 col-md-5 text-center mb-3 mb-md-0">
+                  <img
+                    src="../image/register.png"
+                    alt="Register Gif"
+                    class="img-fluid"
+                  />
+                </div>
+                <!-- Form -->
+                <div class="col-12 col-md-7">
+                  <form id="registerForm">
+                    <label>Email:</label>
+                    <input
+                      class="form-control mb-2"
+                      type="email"
+                      placeholder="Email"
+                    />
+                    <label>Username:</label>
+                    <input
+                      class="form-control mb-2"
+                      type="text"
+                      placeholder="Username"
+                    />
+                    <label>Password:</label>
+                    <input
+                      class="form-control mb-2"
+                      type="password"
+                      placeholder="Password"
+                    />
+                    <label>Confirm Password:</label>
+                    <input
+                      class="form-control mb-2"
+                      type="password"
+                      placeholder="Confirm Password"
+                    />
+                    <div class="form-check mb-2">
+                      <input class="form-check-input" type="checkbox" />
+                      <label class="form-check-label">
+                        I agree to the
+                        <a href="#" class="terms-link">Terms and Conditions</a>
+                      </label>
+                    </div>
+                    <button class="btn btn-dark-custom w-100">Submit</button>
+                    <p class="text-center mt-2">
+                      Already have an account?
+                      <a
+                        href="#login_modal"
+                        data-bs-toggle="modal"
+                        class="terms-link"
+                        >Login</a
+                      >
+                    </p>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div
+      class="modal modal-custom"
+      id="login_modal"
+      data-bs-backdrop="static"
+      data-bs-keyboard="false"
+    >
+      <div
+        class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-md"
+      >
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title">Login</h2>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <div class="container-fluid">
+              <div class="row">
+                <!-- Image -->
+                <div class="col-12 col-md-5 text-center mb-3 mb-md-0">
+                  <img
+                    src="../image/login.png"
+                    alt="Login Gif"
+                    class="img-fluid"
+                  />
+                </div>
+                <!-- Form -->
+                <div class="col-12 col-md-7">
+                  <form id="loginForm">
+                    <label>Username:</label>
+                    <input
+                      class="form-control mb-2"
+                      type="text"
+                      placeholder="Username"
+                    />
+                    <label>Password:</label>
+                    <input
+                      class="form-control mb-2"
+                      type="password"
+                      placeholder="Password"
+                    />
+                    <button class="btn btn-dark-custom w-100">Submit</button>
+                    <p class="text-center mt-2">
+                      Don't have an account?
+                      <a
+                        href="#register_modal"
+                        data-bs-toggle="modal"
+                        class="terms-link"
+                        >Register</a
+                      >
+                    </p>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar + Content -->
+    <div class="row">
+      <div class="col-md-3 sidebar-custom">
+        <h3 class="text-center mb-4 titleme">Menstrual Education</h3>
+        <ul class="nav flex-column">
+          <li class="nav-item">
+            <a
+              class="nav-link active"
+              data-bs-toggle="tab"
+              href="#tab_accessories"
+              >Accessories</a
+            >
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-bs-toggle="tab" href="#tab_products"
+              >Products/Medication</a
+            >
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-bs-toggle="tab" href="#tab_foods">Foods</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-bs-toggle="tab" href="#tab_education"
+              >Education</a
+            >
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" data-bs-toggle="tab" href="#tab_doctors"
+              >Doctors & Hospitals</a
+            >
+          </li>
+        </ul>
+      </div>
+      <div class="col-md-9 content-custom tab-content">
+        <!-- Accessories Tab -->
+        <div class="tab-pane fade show active" id="tab_accessories">
+          <input
+            id="search_input"
+            onkeyup="search_item()"
+            type="text"
+            class="search-input-custom"
+            placeholder="Search Accessories..."
+          />
+
+          <div class="row justify-content-center">
+            <!-- Item 1: Menstrual Pads -->
+            <div class="col-sm-12 col-md-6 col-lg-4 p-2 mt-4">
+              <div class="card text-center">
+                <img
+                  src="image/Menstrual Pad.jpg"
+                  alt="Menstrual Pad"
+                  class="card-img-top"
+                />
+                <p class="mt-2">Menstrual Pads</p>
+                <button
+                  type="button"
+                  class="btn mb-3"
+                  data-bs-toggle="modal"
+                  data-bs-target="#pad_modal"
+                >
+                  Explore More!
+                </button>
+              </div>
+            </div>
+
+            <!-- Item 2: Tampons -->
+            <div class="col-sm-12 col-md-6 col-lg-4 p-2 mt-4">
+              <div class="card text-center">
+                <img
+                  src="image/tampons.jpg"
+                  alt="Tampons"
+                  class="card-img-top"
+                />
+                <p class="mt-2">Tampons</p>
+                <button
+                  type="button"
+                  class="btn mb-3"
+                  data-bs-toggle="modal"
+                  data-bs-target="#tampon_modal"
+                >
+                  Explore More!
+                </button>
+              </div>
+            </div>
+
+            <!-- Item 3: Menstrual Cup -->
+            <div class="col-sm-12 col-md-6 col-lg-4 p-2 mt-4">
+              <div class="card text-center">
+                <img
+                  src="image/menstrualcup.jpg"
+                  alt="Menstrual Cup"
+                  class="card-img-top"
+                />
+                <p class="mt-2">Menstrual Cup</p>
+                <button
+                  type="button"
+                  class="btn mb-3"
+                  data-bs-toggle="modal"
+                  data-bs-target="#cup_modal"
+                >
+                  Explore More!
+                </button>
+              </div>
+            </div>
+
+            <!-- Item 4: Reusable Cloth Pads -->
+            <div class="col-sm-12 col-md-6 col-lg-4 p-2 mt-4">
+              <div class="card text-center">
+                <img
+                  src="image/Absorbent Underwear.jpg"
+                  alt="Reusable Pads"
+                  class="card-img-top"
+                />
+                <p class="mt-2">Reusable Cloth Pads</p>
+                <button
+                  type="button"
+                  class="btn mb-3"
+                  data-bs-toggle="modal"
+                  data-bs-target="#reusable_modal"
+                >
+                  Explore More!
+                </button>
+              </div>
+            </div>
+
+            <!-- Item 5: Absorbent Underwear -->
+            <div class="col-sm-12 col-md-6 col-lg-4 p-2 mt-4">
+              <div class="card text-center">
+                <img
+                  src="image/absorb.jpg"
+                  alt="Absorbent Underwear"
+                  class="card-img-top"
+                />
+                <p class="mt-2">Absorbent Underwear</p>
+                <button
+                  type="button"
+                  class="btn mb-3"
+                  data-bs-toggle="modal"
+                  data-bs-target="#underwear_modal"
+                >
+                  Explore More!
+                </button>
+              </div>
+            </div>
+
+            <!-- Item 6: Menstrual Discs -->
+            <div class="col-sm-12 col-md-6 col-lg-4 p-2 mt-4">
+              <div class="card text-center">
+                <img
+                  src="image/disc.jpg"
+                  alt="Menstrual Disc"
+                  class="card-img-top"
+                />
+                <p class="mt-2">Menstrual Discs</p>
+                <button
+                  type="button"
+                  class="btn mb-3"
+                  data-bs-toggle="modal"
+                  data-bs-target="#disc_modal"
+                >
+                  Explore More!
+                </button>
+              </div>
+            </div>
+
+            <!-- Item 7: Pad Liners -->
+            <div class="col-sm-12 col-md-6 col-lg-4 p-2 mt-4">
+              <div class="card text-center">
+                <img
+                  src="image/liner.jpg"
+                  alt="Pad Liners"
+                  class="card-img-top"
+                />
+                <p class="mt-2">Pad Liners</p>
+                <button
+                  type="button"
+                  class="btn mb-3"
+                  data-bs-toggle="modal"
+                  data-bs-target="#liner_modal"
+                >
+                  Explore More!
+                </button>
+              </div>
+            </div>
+
+            <!-- Item 8: Interlabial Pads -->
+            <div class="col-sm-12 col-md-6 col-lg-4 p-2 mt-4">
+              <div class="card text-center">
+                <img
+                  src="image/interlabial.jpg"
+                  alt="Interlabial Pads"
+                  class="card-img-top"
+                />
+                <p class="mt-2">Interlabial Pads</p>
+                <button
+                  type="button"
+                  class="btn mb-3"
+                  data-bs-toggle="modal"
+                  data-bs-target="#interlabial_modal"
+                >
+                  Explore More!
+                </button>
+              </div>
+            </div>
+
+            <!-- Item 9: Accessory Kits -->
+            <div class="col-sm-12 col-md-6 col-lg-4 p-2 mt-4">
+              <div class="card text-center">
+                <img
+                  src="image/kit.jpg"
+                  alt="Accessory Kits"
+                  class="card-img-top"
+                />
+                <p class="mt-2">Accessory Kits</p>
+                <button
+                  type="button"
+                  class="btn mb-3"
+                  data-bs-toggle="modal"
+                  data-bs-target="#kit_modal"
+                >
+                  Explore More!
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- MODALS -->
+        <!-- Menstrual Pads Modal -->
+        <div class="modal fade" id="pad_modal" tabindex="-1" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h2 class="modal-title">Menstrual Pads</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="modal-body">
+                <ul>
+                  <li>Always Infinity Feminine Pads</li>
+                  <li>Rael Organic Cotton Cover Pads (organic, comfortable)</li>
+                  <li>
+                    Saathi Biodegradable Pads (eco-friendly, made from banana
+                    fiber)
+                  </li>
+                  <li>
+                    Carmesi Natural & Biodegradable Pads (thin, bamboo fiber)
+                  </li>
+                  <li>
+                    Cora Organic Cotton Pads (hypoallergenic, supports charity)
+                  </li>
+                  <li>
+                    Seventh Generation Free & Clear Pads (fragrance-free, gentle
+                    for sensitive skin)
+                  </li>
+                  <li>Absorb menstrual flow externally.</li>
+                </ul>
+              </div>
+              <div class="modal-footer">
+                <button class="btn" data-bs-dismiss="modal">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Tampons Modal -->
+        <div
+          class="modal fade"
+          id="tampon_modal"
+          tabindex="-1"
+          aria-hidden="true"
+        >
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h2 class="modal-title">Tampons</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="modal-body">
+                <ul>
+                  <li>Tampax Pearl</li>
+                  <li>Playtex Sport</li>
+                  <li>Kotex Sleek Tampons</li>
+                  <li>Organic tampons like Cora and Rael for sensitive skin</li>
+                  <li>
+                    Use caution with absorbency level and change often to avoid
+                    TSS risk
+                  </li>
+                  <li>Inserted internally to absorb flow</li>
+                </ul>
+              </div>
+              <div class="modal-footer">
+                <button class="btn" data-bs-dismiss="modal">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Menstrual Cup Modal -->
+        <div class="modal fade" id="cup_modal" tabindex="-1" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h2 class="modal-title">Menstrual Cup</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="modal-body">
+                <ul>
+                  <li>DivaCup</li>
+                  <li>Lunette</li>
+                  <li>Saalt Cup</li>
+                  <li>Fleurcup</li>
+                  <li>Cameo Cup</li>
+                  <li>
+                    All made of medical-grade silicone and highly rated for
+                    comfort
+                  </li>
+                  <li>
+                    A reusable cup inserted internally to collect menstrual
+                    fluid
+                  </li>
+                </ul>
+              </div>
+              <div class="modal-footer">
+                <button class="btn" data-bs-dismiss="modal">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Reusable Cloth Pads Modal -->
+        <div
+          class="modal fade"
+          id="reusable_modal"
+          tabindex="-1"
+          aria-hidden="true"
+        >
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h2 class="modal-title">Reusable Cloth Pads</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="modal-body">
+                <ul>
+                  <li>Party In My Pants</li>
+                  <li>LunaPads</li>
+                  <li>Thinx (also offer reusable underwear)</li>
+                  <li>Bamboolove (organic bamboo cloth pads)</li>
+                  <li>Washable pads used externally (made of cloth)</li>
+                </ul>
+              </div>
+              <div class="modal-footer">
+                <button class="btn" data-bs-dismiss="modal">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Absorbent Underwear Modal -->
+        <div
+          class="modal fade"
+          id="underwear_modal"
+          tabindex="-1"
+          aria-hidden="true"
+        >
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h2 class="modal-title">Absorbent Underwear</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="modal-body">
+                <ul>
+                  <li>Thinx</li>
+                  <li>Knix</li>
+                  <li>Modibodi</li>
+                  <li>Bamboolove (organic bamboo cloth pads)</li>
+                  <li>
+                    Undergarments designed with absorbent layers so you can wear
+                    them
+                  </li>
+                </ul>
+              </div>
+              <div class="modal-footer">
+                <button class="btn" data-bs-dismiss="modal">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Menstrual Discs Modal -->
+        <div
+          class="modal fade"
+          id="disc_modal"
+          tabindex="-1"
+          aria-hidden="true"
+        >
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h2 class="modal-title">Menstrual Discs</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="modal-body">
+                <ul>
+                  <li>Flex Disc</li>
+                  <li>Softdisc by DivaCup</li>
+                  <li>Impress (by Flex)</li>
+                  <li>Available for up to 12 hours of wear</li>
+                  <li>
+                    Similar to concepts in cups but shaped differently (sits
+                    internally to collect fluid)
+                  </li>
+                </ul>
+              </div>
+              <div class="modal-footer">
+                <button class="btn" data-bs-dismiss="modal">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Pad Liners Modal -->
+        <div
+          class="modal fade"
+          id="liner_modal"
+          tabindex="-1"
+          aria-hidden="true"
+        >
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h2 class="modal-title">Pad Liners</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="modal-body">
+                <ul>
+                  <li>Always Radiant Liners</li>
+                  <li>Carefree Liners</li>
+                  <li>Rael Light Liners</li>
+                  <li>Cora Organic Liners</li>
+                  <li>
+                    For light discharge, spotting, or as backup when using other
+                    products
+                  </li>
+                </ul>
+              </div>
+              <div class="modal-footer">
+                <button class="btn" data-bs-dismiss="modal">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Interlabial Pads Modal -->
+        <div
+          class="modal fade"
+          id="interlabial_modal"
+          tabindex="-1"
+          aria-hidden="true"
+        >
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h2 class="modal-title">Interlabial Pads</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="modal-body">
+                <ul>
+                  <li>Jolidon Interlabial Pads</li>
+                  <li>Sedgewick’s Interlabial Pads</li>
+                  <li>Impress (by Flex)</li>
+                  <li>Not commonly available but specialized brands exist</li>
+                  <li>
+                    Small pads designed to sit between the labia for light flow
+                    (for people who find internal products uncomfortable)
+                  </li>
+                </ul>
+              </div>
+              <div class="modal-footer">
+                <button class="btn" data-bs-dismiss="modal">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Accessory Kits Modal -->
+        <div class="modal fade" id="kit_modal" tabindex="-1" aria-hidden="true">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h2 class="modal-title">Accessory Kits</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="modal-body">
+                <ul>
+                  <li>
+                    Lunette Menstrual Cup Starter Kit (includes cup, washbasin,
+                    and instructions)
+                  </li>
+                  <li>
+                    Sustain Organic Cotton Menstrual Kit (pads, liners,
+                    instructions)
+                  </li>
+                  <li>
+                    Saalt Menstrual Cup Travel Kit (includes cup and carrying
+                    pouch)
+                  </li>
+                  <li>
+                    Modibodi Starter Packs including underwear and care kits
+                  </li>
+                  <li>
+                    “Menstrual hygiene kits” with extras like waterproof bags,
+                    instructions, underwear, washbasins for cleaning reusable
+                    items, etc.
+                  </li>
+                </ul>
+              </div>
+              <div class="modal-footer">
+                <button class="btn" data-bs-dismiss="modal">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Products/Medication Tab -->
+        <div class="tab-pane fade" id="tab_products">
+          <input
+            id="search_med"
+            onkeyup="search_pro()"
+            type="text"
+            class="search-input-custom"
+            placeholder="Search Medication..."
+          />
+          <div class="row justify-content-center">
+            <!-- Item 1: Ibuprofen -->
+            <div class="col-sm-12 col-md-6 col-lg-4 p-2 mt-4">
+              <div class="card text-center">
+                <img src="image/ibuprofen.jpg" alt="" />
+                <p>Ibuprofen</p>
+                <button
+                  type="button"
+                  class="btn mt-auto"
+                  data-bs-toggle="modal"
+                  data-bs-target="#ibuprofen_modal"
+                >
+                  Explore More!
+                </button>
+              </div>
+            </div>
+
+            <!-- Item 2: Naproxen -->
+            <div class="col-sm-12 col-md-6 col-lg-4 p-2 mt-4">
+              <div class="card text-center">
+                <img src="image/Naproxen.png" alt="" />
+                <p>Naproxen</p>
+                <button
+                  type="button"
+                  class="btn mt-auto"
+                  data-bs-toggle="modal"
+                  data-bs-target="#naproxen_modal"
+                >
+                  Explore More!
+                </button>
+              </div>
+            </div>
+
+            <!-- Item 3: Paracetamol -->
+            <div class="col-sm-12 col-md-6 col-lg-4 p-2 mt-4">
+              <div class="card text-center">
+                <img src="image/Paracetamol.png" alt="" />
+                <p>Paracetamol</p>
+                <button
+                  type="button"
+                  class="btn mt-auto"
+                  data-bs-toggle="modal"
+                  data-bs-target="#paracetamol_modal"
+                >
+                  Explore More!
+                </button>
+              </div>
+            </div>
+
+            <!-- Item 4: Mefenamic Acid -->
+            <div class="col-sm-12 col-md-6 col-lg-4 p-2 mt-4">
+              <div class="card text-center">
+                <img src="image/Mefenamic Acid.png" alt="" />
+                <p>Mefenamic Acid</p>
+                <button
+                  type="button"
+                  class="btn mt-auto"
+                  data-bs-toggle="modal"
+                  data-bs-target="#mefenamic_modal"
+                >
+                  Explore More!
+                </button>
+              </div>
+            </div>
+
+            <!-- Item 5: Buscopan -->
+            <div class="col-sm-12 col-md-6 col-lg-4 p-2 mt-4">
+              <div class="card text-center">
+                <img src="image/Buscopan.png" alt="" />
+                <p>Buscopan</p>
+                <button
+                  type="button"
+                  class="btn mt-auto"
+                  data-bs-toggle="modal"
+                  data-bs-target="#buscopan_modal"
+                >
+                  Explore More!
+                </button>
+              </div>
+            </div>
+
+            <!-- Item 6: Kathy Pan -->
+            <div class="col-sm-12 col-md-6 col-lg-4 p-2 mt-4">
+              <div class="card text-center">
+                <img src="image/kathypan.png" alt="" />
+                <p>Kathy Pan</p>
+                <button
+                  type="button"
+                  class="btn mt-auto"
+                  data-bs-toggle="modal"
+                  data-bs-target="#kathypan_modal"
+                >
+                  Explore More!
+                </button>
+              </div>
+            </div>
+
+            <!-- Item 7: Turmeric & Tamarind Mix -->
+            <div class="col-sm-12 col-md-6 col-lg-4 p-2 mt-4">
+              <div class="card text-center">
+                <img src="image/tumeric.png" alt="" />
+                <p>Turmeric & Tamarind Mix</p>
+                <button
+                  type="button"
+                  class="btn mt-auto"
+                  data-bs-toggle="modal"
+                  data-bs-target="#turmeric_modal"
+                >
+                  Explore More!
+                </button>
+              </div>
+            </div>
+
+            <!-- Item 8: Neem Leaf Decoction -->
+            <div class="col-sm-12 col-md-6 col-lg-4 p-2 mt-4">
+              <div class="card text-center">
+                <img src="image/Neem Leaf Decoction.png" alt="" />
+                <p>Neem Leaf Decoction</p>
+                <button
+                  type="button"
+                  class="btn mt-auto"
+                  data-bs-toggle="modal"
+                  data-bs-target="#neem_modal"
+                >
+                  Explore More!
+                </button>
+              </div>
+            </div>
+
+            <!-- Item 9: Cetirizine -->
+            <div class="col-sm-12 col-md-6 col-lg-4 p-2 mt-4">
+              <div class="card text-center">
+                <img src="image/Cetirizine.png" alt="" />
+                <p>Cetirizine</p>
+                <button
+                  type="button"
+                  class="btn mt-auto"
+                  data-bs-toggle="modal"
+                  data-bs-target="#cetirizine_modal"
+                >
+                  Explore More!
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ibuprofen Modal -->
+        <div class="modal fade" id="ibuprofen_modal">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h2 class="modal-title">Ibuprofen</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                ></button>
+              </div>
+              <div class="modal-body">
+                <p><b>What it helps with:</b> Cramping, back pain, headache</p>
+                <p><b>When to take:</b> At first sign of pain</p>
+                <p>Anti-inflammatory, take with food.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Naproxen Modal -->
+        <div class="modal fade" id="naproxen_modal">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h2 class="modal-title">Naproxen</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                ></button>
+              </div>
+              <div class="modal-body">
+                <p><b>What it helps with:</b> Stronger cramps or long pain</p>
+                <p><b>When to take:</b> 1–2 times per day</p>
+                <p>Lasts longer than ibuprofen.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Paracetamol Modal -->
+        <div class="modal fade" id="paracetamol_modal">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h2 class="modal-title">Paracetamol</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                ></button>
+              </div>
+              <div class="modal-body">
+                <p><b>What it helps with:</b> Mild pains, headaches</p>
+                <p><b>When to take:</b> Every 4–6 hours</p>
+                <p>Gentle on stomach.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mefenamic Acid Modal -->
+        <div class="modal fade" id="mefenamic_modal">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h2 class="modal-title">Mefenamic Acid</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                ></button>
+              </div>
+              <div class="modal-body">
+                <p><b>What it helps with:</b> Moderate to severe cramps</p>
+                <p><b>When to take:</b> Doctor may prescribe</p>
+                <p>Stronger pain reliever.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Buscopan Modal -->
+        <div class="modal fade" id="buscopan_modal">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h2 class="modal-title">Buscopan</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                ></button>
+              </div>
+              <div class="modal-body">
+                <p><b>What it helps with:</b> Stomach cramps or bloating</p>
+                <p><b>When to take:</b> As needed</p>
+                <p>Helps with spasms.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kathy Pan Modal -->
+        <div class="modal fade" id="kathypan_modal">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h2 class="modal-title">Kathy Pan</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                ></button>
+              </div>
+              <div class="modal-body">
+                <p><b>Used in:</b> Traditional Burmese Medicine</p>
+                <p>
+                  <b>What it helps with:</b> Menstrual disorders
+                  (irregularities, pain)
+                </p>
+                <p>
+                  Includes herbs like Indian redwood tree, black pepper, nutmeg,
+                  cloves, sandalwood, camphor, fennel, garden cress, and dill.
+                  Often part of holistic care in Myanmar.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Turmeric and Tamarind Mix Modal -->
+        <div class="modal fade" id="turmeric_modal">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h2 class="modal-title">Turmeric and Tamarind Mix</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                ></button>
+              </div>
+              <div class="modal-body">
+                <p><b>Home remedy in Myanmar</b></p>
+                <p>
+                  Includes grated turmeric root, tamarind paste, mixed with salt
+                  or jaggery.
+                </p>
+                <p>
+                  <b>What it helps with:</b> Stimulates flow, relieves bloating
+                  and mild cramping.
+                </p>
+                <p>
+                  Taken as tea or paste once per day before expected
+                  menstruation.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Neem Leaf Decoction Modal -->
+        <div class="modal fade" id="neem_modal">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h2 class="modal-title">Neem Leaf Decoction</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                ></button>
+              </div>
+              <div class="modal-body">
+                <p>
+                  <b>What it helps with:</b> Believed to reduce inflammation and
+                  assist in regulating heavy or irregular periods.
+                </p>
+                <p>
+                  Boiled as tea and taken warm. Very bitter; use only under
+                  supervision.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cetirizine Modal -->
+        <div class="modal fade" id="cetirizine_modal">
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h2 class="modal-title">Cetirizine</h2>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                ></button>
+              </div>
+              <div class="modal-body">
+                <p>
+                  <b>What it helps with:</b> Allergies, sneezing, or watery eyes
+                </p>
+                <p><b>Note:</b> Not for pain relief; may cause drowsiness.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Foods & Drinks Tab -->
+        <div class="tab-pane fade" id="tab_foods">
+          <input
+            id="search_food"
+            onkeyup="search_drink()"
+            type="text"
+            class="search-input-custom"
+            placeholder="Search Foods & Drinks..."
+          />
+          <div class="row justify-content-start">
+            <!-- Item 1: Alcohol -->
+            <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
+              <div class="card h-100 text-center">
+                <img
+                  src="image/alcohol.jpg"
+                  alt="Alcohol"
+                  class="card-img-top"
+                />
+                <div class="card-body d-flex flex-column">
+                  <p class="card-text flex-grow-1">Alcohol</p>
+                  <button
+                    type="button"
+                    class="btn mt-auto"
+                    data-bs-toggle="modal"
+                    data-bs-target="#alcohol_modal"
+                  >
+                    Explore More!
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 2: Caffeine -->
+            <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
+              <div class="card h-100 text-center">
+                <img
+                  src="image/Caffeine.jpg"
+                  alt="Caffeine"
+                  class="card-img-top"
+                />
+                <div class="card-body d-flex flex-column">
+                  <p class="card-text flex-grow-1">Caffeine</p>
+                  <button
+                    type="button"
+                    class="btn mt-auto"
+                    data-bs-toggle="modal"
+                    data-bs-target="#caffeine_modal"
+                  >
+                    Explore More!
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 3: Chocolate -->
+            <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
+              <div class="card h-100 text-center">
+                <img
+                  src="image/choco.jpg"
+                  alt="Chocolate"
+                  class="card-img-top"
+                />
+                <div class="card-body d-flex flex-column">
+                  <p class="card-text flex-grow-1">Chocolate</p>
+                  <button
+                    type="button"
+                    class="btn mt-auto"
+                    data-bs-toggle="modal"
+                    data-bs-target="#chocolate_modal"
+                  >
+                    Explore More!
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 4: Red Meat -->
+            <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
+              <div class="card h-100 text-center">
+                <img
+                  src="image/redmeet.png"
+                  alt="Red Meat"
+                  class="card-img-top"
+                />
+                <div class="card-body d-flex flex-column">
+                  <p class="card-text flex-grow-1">Red Meat</p>
+                  <button
+                    type="button"
+                    class="btn mt-auto"
+                    data-bs-toggle="modal"
+                    data-bs-target="#redmeat_modal"
+                  >
+                    Explore More!
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 5: Tea Leaf Salad -->
+            <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
+              <div class="card h-100 text-center">
+                <img
+                  src="image/tealeaf.jpg"
+                  alt="Tea Leaf Salad"
+                  class="card-img-top"
+                />
+                <div class="card-body d-flex flex-column">
+                  <p class="card-text flex-grow-1">Tea Leaf Salad</p>
+                  <button
+                    type="button"
+                    class="btn mt-auto"
+                    data-bs-toggle="modal"
+                    data-bs-target="#tealeaf_modal"
+                  >
+                    Explore More!
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 6: Processed Foods -->
+            <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
+              <div class="card h-100 text-center">
+                <img
+                  src="image/Processed foods.jpg"
+                  alt="Processed Foods"
+                  class="card-img-top"
+                />
+                <div class="card-body d-flex flex-column">
+                  <p class="card-text flex-grow-1">Processed Foods</p>
+                  <button
+                    type="button"
+                    class="btn mt-auto"
+                    data-bs-toggle="modal"
+                    data-bs-target="#processed_modal"
+                  >
+                    Explore More!
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 7: Dairy Products -->
+            <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
+              <div class="card h-100 text-center">
+                <img
+                  src="image/Dairy Products.jpg"
+                  alt="Dairy Products"
+                  class="card-img-top"
+                />
+                <div class="card-body d-flex flex-column">
+                  <p class="card-text flex-grow-1">Dairy Products</p>
+                  <button
+                    type="button"
+                    class="btn mt-auto"
+                    data-bs-toggle="modal"
+                    data-bs-target="#dairy_modal"
+                  >
+                    Explore More!
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 8: Magnesium Rich Foods -->
+            <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
+              <div class="card h-100 text-center">
+                <img
+                  src="image/magnesium.jpg"
+                  alt="Magnesium Foods"
+                  class="card-img-top"
+                />
+                <div class="card-body d-flex flex-column">
+                  <p class="card-text flex-grow-1">Magnesium Rich Foods</p>
+                  <button
+                    type="button"
+                    class="btn mt-auto"
+                    data-bs-toggle="modal"
+                    data-bs-target="#magnesium_modal"
+                  >
+                    Explore More!
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 9: Cold Water -->
+            <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
+              <div class="card h-100 text-center">
+                <img
+                  src="image/coldwater.jpg"
+                  alt="Cold Water"
+                  class="card-img-top"
+                />
+                <div class="card-body d-flex flex-column">
+                  <p class="card-text flex-grow-1">Cold Water</p>
+                  <button
+                    type="button"
+                    class="btn mt-auto"
+                    data-bs-toggle="modal"
+                    data-bs-target="#water_modal"
+                  >
+                    Explore More!
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MODALS -->
+          <!-- Alcohol Modal -->
+          <div
+            class="modal fade"
+            id="alcohol_modal"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h2 class="modal-title">Alcohol</h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <ul>
+                    <li>
+                      Alcohol can dehydrate and increase menstrual cramps.
+                    </li>
+                    <li>May interfere with sleep and mood regulation.</li>
+                    <li>Limit intake, especially during your period.</li>
+                  </ul>
+                </div>
+                <div class="modal-footer">
+                  <button class="btn" data-bs-dismiss="modal">Close</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Caffeine Modal -->
+          <div
+            class="modal fade"
+            id="caffeine_modal"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h2 class="modal-title">Caffeine</h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <ul>
+                    <li>
+                      Too much caffeine can worsen breast tenderness and
+                      irritability.
+                    </li>
+                    <li>May increase water retention and bloating.</li>
+                    <li>Try herbal teas or decaf options.</li>
+                  </ul>
+                </div>
+                <div class="modal-footer">
+                  <button class="btn" data-bs-dismiss="modal">Close</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Chocolate Modal -->
+          <div
+            class="modal fade"
+            id="chocolate_modal"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h2 class="modal-title">Chocolate</h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <ul>
+                    <li>Can help improve mood and provide magnesium.</li>
+                    <li>Dark chocolate is healthier than milk chocolate.</li>
+                    <li>Moderation is key to avoid sugar spikes.</li>
+                  </ul>
+                </div>
+                <div class="modal-footer">
+                  <button class="btn" data-bs-dismiss="modal">Close</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Red Meat Modal -->
+          <div
+            class="modal fade"
+            id="redmeat_modal"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h2 class="modal-title">Red Meat</h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <ul>
+                    <li>
+                      Provides iron but can increase inflammation if eaten
+                      excessively.
+                    </li>
+                    <li>Lean cuts are better for overall health.</li>
+                    <li>Balance with vegetables and grains.</li>
+                  </ul>
+                </div>
+                <div class="modal-footer">
+                  <button class="btn" data-bs-dismiss="modal">Close</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Tea Leaf Salad Modal -->
+          <div
+            class="modal fade"
+            id="tealeaf_modal"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h2 class="modal-title">Tea Leaf Salad</h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <ul>
+                    <li>High in antioxidants and fiber.</li>
+                    <li>Moderate in oil content, so eat in moderation.</li>
+                    <li>
+                      Provides some vitamins and minerals beneficial during
+                      periods.
+                    </li>
+                  </ul>
+                </div>
+                <div class="modal-footer">
+                  <button class="btn" data-bs-dismiss="modal">Close</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Processed Foods Modal -->
+          <div
+            class="modal fade"
+            id="processed_modal"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h2 class="modal-title">Processed Foods</h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <ul>
+                    <li>High in salt, sugar, and unhealthy fats.</li>
+                    <li>May worsen bloating and cramps.</li>
+                    <li>Limit intake during menstruation.</li>
+                  </ul>
+                </div>
+                <div class="modal-footer">
+                  <button class="btn" data-bs-dismiss="modal">Close</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Dairy Products Modal -->
+          <div
+            class="modal fade"
+            id="dairy_modal"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h2 class="modal-title">Dairy Products</h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <ul>
+                    <li>Calcium-rich foods are good for bones and mood.</li>
+                    <li>Some people may experience bloating from dairy.</li>
+                    <li>Choose low-fat or fermented options if sensitive.</li>
+                  </ul>
+                </div>
+                <div class="modal-footer">
+                  <button class="btn" data-bs-dismiss="modal">Close</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Magnesium Rich Foods Modal -->
+          <div
+            class="modal fade"
+            id="magnesium_modal"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h2 class="modal-title">Magnesium Rich Foods</h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <ul>
+                    <li>Almonds, spinach, and seeds help reduce cramps.</li>
+                    <li>Supports mood and energy levels.</li>
+                    <li>Include in daily diet during menstruation.</li>
+                  </ul>
+                </div>
+                <div class="modal-footer">
+                  <button class="btn" data-bs-dismiss="modal">Close</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Cold Water Modal -->
+          <div
+            class="modal fade"
+            id="water_modal"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h2 class="modal-title">Cold Water</h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <ul>
+                    <li>Hydration is important during periods.</li>
+                    <li>Cold water is fine unless it causes discomfort.</li>
+                    <li>Drink enough water to reduce bloating and fatigue.</li>
+                  </ul>
+                </div>
+                <div class="modal-footer">
+                  <button class="btn" data-bs-dismiss="modal">Close</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Education Tab -->
+        <div class="tab-pane fade" id="tab_education">
+          <input
+            id="search_edu"
+            onkeyup="search_aca()"
+            type="text"
+            class="search-input-custom"
+            placeholder="Search Education..."
+          />
+          <div class="row justify-content-start">
+            <!-- Item 1: What is a Normal Period? -->
+            <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
+              <div class="card h-100 text-center">
+                <img
+                  src="image/What is Normal Period.jpg"
+                  alt="acc1"
+                  class="card-img-top"
+                />
+                <div class="card-body d-flex flex-column">
+                  <p class="card-text flex-grow-1">What is a Normal Period?</p>
+                  <button
+                    type="button"
+                    class="btn mt-auto"
+                    data-bs-toggle="modal"
+                    data-bs-target="#period_modal"
+                  >
+                    Explore More!
+                  </button>
+                </div>
+              </div>
+            </div>
+            <!-- Item 2: Period Blood Color: What it means -->
+            <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
+              <div class="card h-100 text-center">
+                <img
+                  src="image/bloodcolor.png"
+                  alt="acc2"
+                  class="card-img-top"
+                />
+                <div class="card-body d-flex flex-column">
+                  <p class="card-text flex-grow-1">
+                    Period Blood Color: What it means
+                  </p>
+                  <button
+                    type="button"
+                    class="btn mt-auto"
+                    data-bs-toggle="modal"
+                    data-bs-target="#color_modal"
+                  >
+                    Explore More!
+                  </button>
+                </div>
+              </div>
+            </div>
+            <!-- Item 3: Why Periods Change: -->
+            <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
+              <div class="card h-100 text-center">
+                <img
+                  src="image/Why Periods Change.jpg"
+                  alt="acc3"
+                  class="card-img-top"
+                />
+                <div class="card-body d-flex flex-column">
+                  <p class="card-text flex-grow-1">Why Periods Change:</p>
+                  <button
+                    type="button"
+                    class="btn mt-auto"
+                    data-bs-toggle="modal"
+                    data-bs-target="#change_modal"
+                  >
+                    Explore More!
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 4: When to See a Doctor: -->
+            <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
+              <div class="card h-100 text-center">
+                <img
+                  src="image/When to see a doctor.jpg"
+                  alt="acc4"
+                  class="card-img-top"
+                />
+                <div class="card-body d-flex flex-column">
+                  <p class="card-text flex-grow-1">When to See a Doctor:</p>
+                  <button
+                    type="button"
+                    class="btn mt-auto"
+                    data-bs-toggle="modal"
+                    data-bs-target="#doctor_modal"
+                  >
+                    Explore More!
+                  </button>
+                </div>
+              </div>
+            </div>
+            <!-- Item 5: Symptoms -->
+            <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
+              <div class="card h-100 text-center">
+                <img src="image/symptoms.jpg" alt="acc5" class="card-img-top" />
+                <div class="card-body d-flex flex-column">
+                  <p class="card-text flex-grow-1">Symptoms</p>
+                  <button
+                    type="button"
+                    class="btn mt-auto"
+                    data-bs-toggle="modal"
+                    data-bs-target="#symptoms_modal"
+                  >
+                    Explore More!
+                  </button>
+                </div>
+              </div>
+            </div>
+            <!-- Item 6: Curing the Pain -->
+            <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
+              <div class="card h-100 text-center">
+                <img src="image/pain.png" alt="acc6" class="card-img-top" />
+                <div class="card-body d-flex flex-column">
+                  <p class="card-text flex-grow-1">Curing the Pain</p>
+                  <button
+                    type="button"
+                    class="btn mt-auto"
+                    data-bs-toggle="modal"
+                    data-bs-target="#cure_modal"
+                  >
+                    Explore More!
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 7: What is PMS? (Premenstrual Syndrome) -->
+            <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
+              <div class="card h-100 text-center">
+                <img
+                  src="image/What is PMS.jpg"
+                  alt="acc7"
+                  class="card-img-top"
+                />
+                <div class="card-body d-flex flex-column">
+                  <p class="card-text flex-grow-1">
+                    What is PMS? (Premenstrual Syndrome)
+                  </p>
+                  <button
+                    type="button"
+                    class="btn mt-auto"
+                    data-bs-toggle="modal"
+                    data-bs-target="#pms_modal"
+                  >
+                    Explore More!
+                  </button>
+                </div>
+              </div>
+            </div>
+            <!-- Item 8: Period talk is Normal Talk -->
+            <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
+              <div class="card h-100 text-center">
+                <img
+                  src="image/periodtalkisnormal.png"
+                  alt="acc8"
+                  class="card-img-top"
+                />
+                <div class="card-body d-flex flex-column">
+                  <p class="card-text flex-grow-1">
+                    Period talk is Normal Talk
+                  </p>
+                  <button
+                    type="button"
+                    class="btn mt-auto"
+                    data-bs-toggle="modal"
+                    data-bs-target="#periodtalk_modal"
+                  >
+                    Explore More!
+                  </button>
+                </div>
+              </div>
+            </div>
+            <!-- Item 9: Is Swimming Allowed During Periods -->
+            <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
+              <div class="card h-100 text-center">
+                <img src="image/swim.png" alt="acc9" class="card-img-top" />
+                <div class="card-body d-flex flex-column">
+                  <p class="card-text flex-grow-1">
+                    Is Swimming Allowed During Periods
+                  </p>
+                  <button
+                    type="button"
+                    class="btn mt-auto"
+                    data-bs-toggle="modal"
+                    data-bs-target="#swimming_modal"
+                  >
+                    Explore More!
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Item 10: Is Washing Your Hair Allowed During Periods? -->
+            <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
+              <div class="card h-100 text-center">
+                <img src="image/washhair.png" alt="acc7" class="card-img-top" />
+                <div class="card-body d-flex flex-column">
+                  <p class="card-text flex-grow-1">
+                    Is Washing Your Hair Allowed During Periods?
+                  </p>
+                  <button
+                    type="button"
+                    class="btn mt-auto"
+                    data-bs-toggle="modal"
+                    data-bs-target="#washinghair_modal"
+                  >
+                    Explore More!
+                  </button>
+                </div>
+              </div>
+            </div>
+            <!-- Item 11: Cramping? It’s the Uterus Working -->
+            <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
+              <div class="card h-100 text-center">
+                <img
+                  src="image/Curing the pain.jpg"
+                  alt="acc8"
+                  class="card-img-top"
+                />
+                <div class="card-body d-flex flex-column">
+                  <p class="card-text flex-grow-1">
+                    Cramping? It’s the Uterus Working
+                  </p>
+                  <button
+                    type="button"
+                    class="btn mt-auto"
+                    data-bs-toggle="modal"
+                    data-bs-target="#cramp_modal"
+                  >
+                    Explore More!
+                  </button>
+                </div>
+              </div>
+            </div>
+            <!-- Item 12: Different Cramps: Why they happen -->
+            <div class="col-sm-12 col-md-6 col-lg-4 mb-4">
+              <div class="card h-100 text-center">
+                <img src="image/cramps.png" alt="acc9" class="card-img-top" />
+                <div class="card-body d-flex flex-column">
+                  <p class="card-text flex-grow-1">
+                    Different Cramps: Why they happen
+                  </p>
+                  <button
+                    type="button"
+                    class="btn mt-auto"
+                    data-bs-toggle="modal"
+                    data-bs-target="#whycramps_modal"
+                  >
+                    Explore More!
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MODALS (each modal is a separate sibling and properly closed) -->
+          <div
+            class="modal fade"
+            id="period_modal"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h2 class="modal-title">What is a Normal Period?</h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <ul>
+                    <li>
+                      Cycle Length (Frequency): Your cycle is counted from the
+                      first day of one period to the first day of the next.
+                    </li>
+                    <li>
+                      Cycles are considered regular if the timing doesn't vary
+                      by more than about a week each month.
+                    </li>
+                    <li>
+                      Period Duration (Bleeding Days): Bleeding typically lasts
+                      for 3 to 7 days. A period shorter than three days or
+                      longer than eight days is generally considered irregular.
+                    </li>
+                    <li>
+                      Flow Volume: Flow is usually heaviest on the first one or
+                      two days. On average, total blood loss is only a few
+                      tablespoons. If you find yourself soaking through one pad
+                      or tampon every hour for several consecutive hours, your
+                      flow is considered heavy, and you should talk to a doctor.
+                    </li>
+                    <li>
+                      Use a period tracker app that can monitor you or keep a
+                      journal.
+                    </li>
+                    <li>
+                      The minimum is 1-2 pads/tampons per day and the maximum is
+                      3-4 per day
+                    </li>
+                    <li>Wash hands before/after changing</li>
+                  </ul>
+                </div>
+                <div class="modal-footer">
+                  <button class="btn" data-bs-dismiss="modal">Close</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="modal fade"
+            id="color_modal"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h2 class="modal-title">Period Blood Color: What It Means</h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <ul>
+                    <li>
+                      The color of your menstrual flow is a natural indicator of
+                      how fast the blood is leaving your body.
+                    </li>
+                    <li>
+                      Bright Red: This is fresh blood that is flowing quickly.
+                      It's common on your heaviest days and is a sign of a
+                      healthy flow.
+                    </li>
+                    <li>
+                      Dark Red or Brown: This is older blood that has had time
+                      to react with oxygen (oxidize) while it was inside the
+                      uterus or vagina. It is completely normal and often seen
+                      at the very beginning or end of your period when the flow
+                      is slow.
+                    </li>
+                    <li>
+                      Pink: This usually means the menstrual blood has mixed
+                      with clear or white cervical fluid (discharge), which is
+                      normal when your flow is light or spotting.
+                    </li>
+                    <li>
+                      Gray or Green: This is not normal and can be a sign of an
+                      infection (like Bacterial Vaginosis or a sexually
+                      transmitted infection), especially if it has a strong,
+                      foul, or "fishy" odor. Seek medical advice immediately.
+                    </li>
+                    <li>
+                      A slightly early or late period is usually nothing to
+                      worry about. However, big or recurring changes can
+                      indicate a need for medical check-up.
+                    </li>
+                  </ul>
+                </div>
+                <div class="modal-footer">
+                  <button class="btn" data-bs-dismiss="modal">Close</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="modal fade"
+            id="change_modal"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h2 class="modal-title">Why Periods Change:</h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <ul>
+                    <li>
+                      Stress: High emotional or physical stress can disrupt the
+                      hormones that regulate your cycle, often causing delays.
+                    </li>
+                    <li>
+                      Weight Fluctuation and Exercise: Rapid or extreme weight
+                      loss, or intense exercise (like marathon running), can
+                      lower body fat to a point where the body halts the
+                      menstrual cycle.
+                    </li>
+                    <li>
+                      Hormonal Changes: Switching birth control or approaching
+                      perimenopause (the time before menopause, typically in
+                      your late 30s or 40s) naturally causes irregularity.
+                    </li>
+                    <li>
+                      Health Conditions: Underlying issues like Polycystic Ovary
+                      Syndrome (PCOS) or Thyroid problems can cause frequent
+                      late or missed periods.
+                    </li>
+                  </ul>
+                </div>
+                <div class="modal-footer">
+                  <button class="btn" data-bs-dismiss="modal">Close</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="modal fade"
+            id="doctor_modal"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h2 class="modal-title">When to See a Doctor:</h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <ul>
+                    <li>
+                      You have missed three or more periods in a row and are not
+                      pregnant.
+                    </li>
+                    <li>
+                      Your cycles are consistently shorter than 21 days or
+                      longer than 35 days.
+                    </li>
+                    <li>
+                      You have severe, debilitating pain or cramps
+                      (Dysmenorrhea) that keep you home from daily activities.
+                    </li>
+                    <li>
+                      You experience bleeding or spotting between periods, after
+                      sex, or after menopause.
+                    </li>
+                    <li>
+                      Your flow is suddenly much heavier than usual, requiring
+                      changes every hour.
+                    </li>
+                  </ul>
+                </div>
+                <div class="modal-footer">
+                  <button class="btn" data-bs-dismiss="modal">Close</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="modal fade"
+            id="symptoms_modal"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h2 class="modal-title">Symptoms</h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <ul>
+                    <li>Cramping (especially day 1-2)</li>
+                    <li>Bloating or water retention</li>
+                    <li>Mood swings or irritability</li>
+                    <li>Breast tenderness</li>
+                    <li>Light spotting before/after</li>
+                  </ul>
+                </div>
+                <div class="modal-footer">
+                  <button class="btn" data-bs-dismiss="modal">Close</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="modal fade"
+            id="cure_modal"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h2 class="modal-title">Curing the Pain</h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <ul>
+                    <li>Heat pad on lower belly or back</li>
+                    <li>Gentle stretching or yoga</li>
+                    <li>Warm bath or shower</li>
+                    <li>
+                      Over-the-counter pain relief (like ibuprofen or
+                      paracetamol)
+                    </li>
+                    <li>Drinking water, eating magnesium-rich foods</li>
+                  </ul>
+                </div>
+                <div class="modal-footer">
+                  <button class="btn" data-bs-dismiss="modal">Close</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="modal fade"
+            id="pms_modal"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h2 class="modal-title">
+                    What is PMS? (Premenstrual Syndrome)
+                  </h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <ul>
+                    <li>
+                      Includes emotional and physical symptoms before your
+                      period
+                    </li>
+                    <li>Can start 5–10 days before bleeding</li>
+                    <li>
+                      Mood swings, anxiety or irritability, fatigue, bloating,
+                      acne flare-ups, breast soreness
+                    </li>
+                    <li>
+                      If PMS becomes severe, it may be PMDD (Premenstrual
+                      Dysphoric Disorder) which is a more intense form
+                    </li>
+                    <li>
+                      Talk to a healthcare provider if emotional symptoms feel
+                      extreme
+                    </li>
+                  </ul>
+                </div>
+                <div class="modal-footer">
+                  <button class="btn" data-bs-dismiss="modal">Close</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="modal fade"
+            id="periodtalk_modal"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h2 class="modal-title">Period talk is Normal Talk</h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <ul>
+                    <li>Periods are natural and not dirty</li>
+                    <li>
+                      You can talk to: parents or trusted adults, teachers or
+                      school nurse, friends who menstruate, doctors or
+                      counselors
+                    </li>
+                    <li>The more we talk, the less shame exists</li>
+                  </ul>
+                </div>
+                <div class="modal-footer">
+                  <button class="btn" data-bs-dismiss="modal">Close</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="modal fade"
+            id="swimming_modal"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h2 class="modal-title">
+                    Is Swimming Allowed During Periods
+                  </h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <ul>
+                    <li>You absolutely are allowed!</li>
+                    <li>Use a tampon or menstrual cup</li>
+                    <li>
+                      Period may stop flowing heavily in water due to pressure
+                    </li>
+                    <li>
+                      Modibodi Starter Packs including underwear and care kits
+                    </li>
+                    <li>Change products before and aftec</li>
+                  </ul>
+                </div>
+                <div class="modal-footer">
+                  <button class="btn" data-bs-dismiss="modal">Close</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="modal fade"
+            id="washinghair_modal"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h2 class="modal-title">
+                    Is Washing Hair Allowed During Periods
+                  </h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <ul>
+                    <li>YES,you absolutely are allowed!</li>
+                    <li>
+                      There is no medical reason to avoid washing your hair
+                      while menstruating
+                    </li>
+                    <li>
+                      This is a myth found in some cultures, but it’s not backed
+                      by science
+                    </li>
+                  </ul>
+                </div>
+                <div class="modal-footer">
+                  <button class="btn" data-bs-dismiss="modal">Close</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="modal fade"
+            id="cramp_modal"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h2 class="modal-title">Cramping? It’s the Uterus Working</h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <ul>
+                    <li>
+                      Cramps are from your uterus squeezing to shed its lining
+                    </li>
+                    <li>
+                      Feels like: dull ache, tight pressure, or sharp jabs
+                    </li>
+                    <li>Common during days 1–3</li>
+                    <li>Try: heat pack, gentle stretching, pain relief</li>
+                  </ul>
+                </div>
+                <div class="modal-footer">
+                  <button class="btn" data-bs-dismiss="modal">Close</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="modal fade"
+            id="whycramps_modal"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h2 class="modal-title">Different Cramps: Why they happen</h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <ul>
+                    <li>
+                      Abdomen Pain: cramping pain from the uterus contracting
+                    </li>
+                    <li>
+                      Lower Back Pain: referred pain due to nerve connections
+                    </li>
+                    <li>Thighs Pain: cramps may radiate down the legs</li>
+                    <li>
+                      Head Pain: it's usual to get menstrual migraines or
+                      headaches
+                    </li>
+                    <li>Breasts Pain: tenderness due to hormone changes</li>
+                  </ul>
+                </div>
+                <div class="modal-footer">
+                  <button class="btn" data-bs-dismiss="modal">Close</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Doctors & Hospitals Tab -->
+        <div class="tab-pane fade" id="tab_doctors">
+          <input
+            id="search_doc"
+            onkeyup="search_doc()"
+            type="text"
+            class="search-input-custom"
+            placeholder="Search Doctors & Hospitals..."
+          />
+          <div class="row justify-content-center">
+            <!-- Dr. Aye Aye Than -->
+            <div class="col-sm-12 col-md-6 col-lg-4 p-2 mt-4">
+              <div class="card text-center">
+                <img src="image/womendoc.jpg" alt="Dr Aye Aye Than" />
+                <p>Dr Aye Aye Than</p>
+                <button
+                  type="button"
+                  class="btn"
+                  data-bs-toggle="modal"
+                  data-bs-target="#ayeayethan_modal"
+                >
+                  Explore More!
+                </button>
+              </div>
+            </div>
+            <!-- Prof. Mya Mya Aye -->
+            <div class="col-sm-12 col-md-6 col-lg-4 p-2 mt-4">
+              <div class="card text-center">
+                <img src="image/womendoc.jpg" alt="Prof. Mya Mya Aye" />
+                <p>Prof. Mya Mya Aye</p>
+                <button
+                  type="button"
+                  class="btn"
+                  data-bs-toggle="modal"
+                  data-bs-target="#myamyaaye_modal"
+                >
+                  Explore More!
+                </button>
+              </div>
+            </div>
+            <!-- Dr. Phyu Phyu Han -->
+            <div class="col-sm-12 col-md-6 col-lg-4 p-2 mt-4">
+              <div class="card text-center">
+                <img src="image/womendoc.jpg" alt="Dr Phyu Phyu Han" />
+                <p>Dr Phyu Phyu Han</p>
+                <button
+                  type="button"
+                  class="btn"
+                  data-bs-toggle="modal"
+                  data-bs-target="#phyuphyuhan_modal"
+                >
+                  Explore More!
+                </button>
+              </div>
+            </div>
+            <!-- Dr. Mya Mya Thein -->
+            <div class="col-sm-12 col-md-6 col-lg-4 p-2 mt-4">
+              <div class="card text-center">
+                <img src="image/womendoc.jpg" alt="Dr Mya Mya Thein" />
+                <p>Dr Mya Mya Thein</p>
+                <button
+                  type="button"
+                  class="btn"
+                  data-bs-toggle="modal"
+                  data-bs-target="#myamyathein_modal"
+                >
+                  Explore More!
+                </button>
+              </div>
+            </div>
+            <!-- Central Women's Hospital -->
+            <div class="col-sm-12 col-md-6 col-lg-4 p-2 mt-4">
+              <div class="card text-center">
+                <img
+                  src="image/Central Women Hospital.jpg"
+                  alt="Central Women's Hospital"
+                />
+                <p>Central Women's Hospital</p>
+                <button
+                  type="button"
+                  class="btn"
+                  data-bs-toggle="modal"
+                  data-bs-target="#central_modal"
+                >
+                  Explore More!
+                </button>
+              </div>
+            </div>
+            <!-- Pun Hlaing Hospital -->
+            <div class="col-sm-12 col-md-6 col-lg-4 p-2 mt-4">
+              <div class="card text-center">
+                <img src="image/punhlaing.jpg" alt="Pun Hlaing Hospital" />
+                <p>Pun Hlaing Hospital</p>
+                <button
+                  type="button"
+                  class="btn"
+                  data-bs-toggle="modal"
+                  data-bs-target="#punhlaing_modal"
+                >
+                  Explore More!
+                </button>
+              </div>
+            </div>
+            <!-- Grand Hantha International Hospital -->
+            <div class="col-sm-12 col-md-6 col-lg-4 p-2 mt-4">
+              <div class="card text-center">
+                <img
+                  src="image/Grand Hantha Hospital.jpg"
+                  alt="Grand Hantha International Hospital"
+                />
+                <p>Grand Hantha International Hospital</p>
+                <button
+                  type="button"
+                  class="btn"
+                  data-bs-toggle="modal"
+                  data-bs-target="#grandhantha_modal"
+                >
+                  Explore More!
+                </button>
+              </div>
+            </div>
+            <!-- Marie Stopes Clinics -->
+            <div class="col-sm-12 col-md-6 col-lg-4 p-2 mt-4">
+              <div class="card text-center">
+                <img src="image/mariestopes.png" alt="Marie Stopes Clinic" />
+                <p>Marie Stopes Clinics</p>
+                <button
+                  type="button"
+                  class="btn"
+                  data-bs-toggle="modal"
+                  data-bs-target="#mariestopes_modal"
+                >
+                  Explore More!
+                </button>
+              </div>
+            </div>
+            <!-- Pyi Thar Yar Medical Center -->
+            <div class="col-sm-12 col-md-6 col-lg-4 p-2 mt-4">
+              <div class="card text-center">
+                <img
+                  src="image/Pyi Thar Yar Medicine Center.jpg"
+                  alt="Pyi Thar Yar Medical Center"
+                />
+                <p>Pyi Thar Yar Medical Center</p>
+                <button
+                  type="button"
+                  class="btn"
+                  data-bs-toggle="modal"
+                  data-bs-target="#pyitharyar_modal"
+                >
+                  Explore More!
+                </button>
+              </div>
+            </div>
+            <!-- Shwe Khatta Clinic -->
+            <div class="col-sm-12 col-md-6 col-lg-4 p-2 mt-4">
+              <div class="card text-center">
+                <img src="image/Shwe Khatta.jpg" alt="Shwe Khatta Clinic" />
+                <p>Shwe Khatta Clinic</p>
+                <button
+                  type="button"
+                  class="btn"
+                  data-bs-toggle="modal"
+                  data-bs-target="#shwekhatta_modal"
+                >
+                  Explore More!
+                </button>
+              </div>
+            </div>
+            <!-- Medicare Pharmacy -->
+            <div class="col-sm-12 col-md-6 col-lg-4 p-2 mt-4">
+              <div class="card text-center">
+                <img
+                  src="image/Medicare Pharmacy.jpg"
+                  alt="Shwe Khatta Clinic"
+                />
+                <p>Medicare Pharmacy</p>
+                <button
+                  type="button"
+                  class="btn"
+                  data-bs-toggle="modal"
+                  data-bs-target="#Medicare_modal"
+                >
+                  Explore More!
+                </button>
+              </div>
+            </div>
+            <!-- Citycare Pharmacy -->
+            <div class="col-sm-12 col-md-6 col-lg-4 p-2 mt-4">
+              <div class="card text-center">
+                <img src="image/CityCare.jpg" alt="Shwe Khatta Clinic" />
+                <p>CityCare</p>
+                <button
+                  type="button"
+                  class="btn"
+                  data-bs-toggle="modal"
+                  data-bs-target="#citycare_modal"
+                >
+                  Explore More!
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Modals -->
+        <div class="modals-container">
+          <!-- Dr. Aye Aye Than -->
+          <div
+            class="modal fade"
+            id="ayeayethan_modal"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h2 class="modal-title">Dr Aye Aye Than</h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <p>⭐ 5</p>
+                  <p>
+                    Senior consultant at **Pun Hlaing Hospital** and **Central
+                    Women's Hospital**. UK-trained (MRCOG). Renowned for
+                    extensive expertise.
+                  </p>
+                  <p>Specialty: OB/GYN · Languages: Burmese and English</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Prof. Mya Mya Aye -->
+          <div
+            class="modal fade"
+            id="myamyaaye_modal"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h2 class="modal-title">Prof. Mya Mya Aye</h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <p>⭐ 5</p>
+                  <p>
+                    Highly qualified leader, experienced in clinical and
+                    academic women's health. Available at **Parami Hospital**.
+                  </p>
+                  <p>Specialty: OB/GYN · Location: Parami Hospital</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Dr. Phyu Phyu Han -->
+          <div
+            class="modal fade"
+            id="phyuphyuhan_modal"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h2 class="modal-title">Dr Phyu Phyu Han</h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <p>⭐ 5</p>
+                  <p>
+                    UK-trained specialist focusing on menstrual and
+                    gynecological issues. Practicing at **Parami Hospital**.
+                  </p>
+                  <p>
+                    Specialty: Menstrual and Gynecological Specialist ·
+                    Location: Parami Hospital
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Dr. Mya Mya Thein -->
+          <div
+            class="modal fade"
+            id="myamyathein_modal"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h2 class="modal-title">Dr Mya Mya Thein</h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <p>⭐ 5</p>
+                  <p>
+                    Specialist in **reproductive health**, menstrual disorders,
+                    and infertility. Recognized for advanced research and
+                    compassionate care.
+                  </p>
+                  <p>Specialty: Reproductive Health/Infertility</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Central Women's Hospital Modal -->
+          <div
+            class="modal fade"
+            id="central_modal"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h2 class="modal-title">Central Women's Hospital</h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <p>⭐ 4.1 (43 reviews)</p>
+                  <p>
+                    A national leader for gynecology and menstrual health,
+                    staffed by top Myanmar specialists and university
+                    professors. Highly recommended for complex cases.
+                  </p>
+                  <p>📍 Open · Website · Directions · +95 1 222 811</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Pun Hlaing Hospital Modal -->
+          <div
+            class="modal fade"
+            id="punhlaing_modal"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h2 class="modal-title">Pun Hlaing Hospital</h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <p>
+                    Renowned for modern obstetric and gynecological care,
+                    minimally invasive treatments, and experienced O&G doctors.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Grand Hantha International Hospital Modal -->
+          <div
+            class="modal fade"
+            id="grandhantha_modal"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h2 class="modal-title">
+                    Grand Hantha International Hospital
+                  </h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <p>⭐ 3.2 (198 reviews)</p>
+                  <p>
+                    Large private hospital with over 70 gynecologists and
+                    obstetricians. Reliable for both general and advanced
+                    women’s health care.
+                  </p>
+                  <p>📍 Open · Website · Directions · +95 1 231 7600</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Marie Stopes Clinics Modal -->
+          <div
+            class="modal fade"
+            id="mariestopes_modal"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h2 class="modal-title">Marie Stopes Clinics</h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <p>
+                    Internationally recognized for reproductive and menstrual
+                    health, focusing on patient privacy and comfort.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Pyi Thar Yar Medical Center Modal -->
+          <div
+            class="modal fade"
+            id="pyitharyar_modal"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h2 class="modal-title">Pyi Thar Yar Medical Center</h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <p>⭐ 5 (7)</p>
+                  <p>
+                    Highly rated, women-owned clinic with outstanding patient
+                    feedback for menstrual and gynecological care.
+                  </p>
+                  <p>
+                    Open until 7 PM · Website · Directions · +95 9 269 037 711
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Shwe Khatta Clinic Modal -->
+          <div
+            class="modal fade"
+            id="shwekhatta_modal"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h2 class="modal-title">Shwe Khatta Clinic</h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <p>⭐ 5 (5)</p>
+                  <p>
+                    Women-owned, popular for personalized women's health
+                    services including menstrual issues.
+                  </p>
+                  <p>
+                    Open until 7 PM · Website · Directions · +95 9 880 354586
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Medicare Pharmacy -->
+          <div
+            class="modal fade"
+            id="Medicare_modal"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h2 class="modal-title">Medicare Pharmacy</h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <p>⭐ 5 (5)</p>
+                  <p>
+                    General pharmacy offering a wide range of medications and
+                    health products. Known for good stock and professional
+                    service.
+                  </p>
+                  <p>
+                    Open until 7 PM · Website · Directions · +95 99 797 145500
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Citycare Pharmacy -->
+          <div
+            class="modal fade"
+            id="citycare_modal"
+            tabindex="-1"
+            aria-hidden="true"
+          >
+            <div class="modal-dialog modal-dialog-centered">
+              <div class="modal-content">
+                <div class="modal-header">
+                  <h2 class="modal-title">CityCare Pharmacy</h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="modal"
+                  ></button>
+                </div>
+                <div class="modal-body">
+                  <p>⭐ 4.8 (12)</p>
+                  <p>
+                    A well-regarded pharmacy chain with a focus on convenience
+                    and a variety of wellness items in addition to medication.
+                  </p>
+                  <p>Open until 9 PM · Website · Directions · (951)508460</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+  <!--External java link -->
+  <script src="script.js"></script>
+</html>
